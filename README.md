@@ -2,14 +2,14 @@
 
 A comprehensive audio processing toolkit for noise detection, synthesis, and denoising using both traditional signal processing and deep learning approaches.
 
-## 🎯 Project Overview
+##Project Overview
 
 This project provides multiple approaches to audio denoising:
 - **Traditional Signal Processing**: Using spectral gating and noise reduction algorithms
 - **Deep Learning**: Denoising Autoencoder (DAE) for feature-based noise removal
 - **Pre-trained Models**: SpeechBrain integration for state-of-the-art speech enhancement
 
-## 📁 Project Structure
+##Project Structure
 
 ```
 c:/noisedetect/
@@ -30,7 +30,7 @@ c:/noisedetect/
 └── requirements.txt       # Python dependencies
 ```
 
-## 🚀 Features
+##Features
 
 ### 1. Noise Synthesis (`synthesizenoise.py`)
 - **White Noise Generation**: Add controlled white noise to clean audio
@@ -53,18 +53,14 @@ c:/noisedetect/
 - **Custom Architecture**: Configurable encoder-decoder network
 - **GPU Acceleration**: CUDA support for faster training
 - **Validation Pipeline**: Separate training and validation datasets
-
-## 🛠️ Installation
-
+##Installation
 ### Prerequisites
 - Python 3.7+
 - CUDA (optional, for GPU acceleration)
-
 ### Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
-
 ### Key Dependencies
 ```bash
 pip install torch torchaudio
@@ -74,13 +70,10 @@ pip install speechbrain
 pip install pydub
 pip install numpy matplotlib
 ```
-
-## 📊 Usage Examples
-
+##Usage Examples
 ### 1. Generate Noisy Training Data
 ```python
 from synthesizenoise import process_folder
-
 # Add white noise to clean audio
 process_folder(
     input_folder="data_NoWhiteNoise",
@@ -88,7 +81,6 @@ process_folder(
     snr_db=10  # Signal-to-noise ratio in dB
 )
 ```
-
 ### 2. Basic Denoising
 ```python
 from basicdenoise import denoise_audio
@@ -101,7 +93,6 @@ denoise_audio(
     noise_end=0.5       # End time for noise profile (seconds)
 )
 ```
-
 ### 3. Advanced Denoising with SpeechBrain
 ```python
 from testdenoise import denoise_with_speechbrain
@@ -112,42 +103,33 @@ denoise_with_speechbrain(
     output_path="enhanced_speech.wav"
 )
 ```
-
 ### 4. Train Custom Denoising Autoencoder
 ```python
 # Configure training parameters in dae_trainer/config.py
 # Then run training
 python dae_trainer/train.py
 ```
-
 ## 🔧 Configuration
-
 ### Training Parameters (`dae_trainer/config.py`)
 - **Sample Rate**: 16kHz
 - **Batch Size**: 16
 - **Epochs**: 20
 - **Learning Rate**: 1e-3
 - **Device**: CUDA (GPU) or CPU
-
 ### Environment Variables
 ```bash
 export NOISEDETECT_INPUT_FOLDER="/path/to/clean/audio"
 export NOISEDETECT_OUTPUT_FOLDER="/path/to/noisy/output"
 export NOISEDETECT_SNR_DB="10"
 ```
-
-## 📈 Performance Metrics
-
+##Performance Metrics
 ### Traditional Methods
 - **Spectral Gating**: ~15-20 dB noise reduction
 - **Processing Speed**: Real-time on CPU
-
 ### Deep Learning Methods
 - **Denoising Autoencoder**: ~25-30 dB noise reduction (trained)
 - **SpeechBrain**: ~30-35 dB noise reduction (pre-trained)
-
-## 🎛️ Advanced Usage
-
+##Advanced Usage
 ### Custom Noise Profiles
 ```python
 # Create custom noise types beyond white noise
@@ -157,7 +139,6 @@ export NOISEDETECT_SNR_DB="10"
 # - Street noise
 # - Office noise
 ```
-
 ### Model Architecture Customization
 ```python
 # Modify dae_trainer/model.py for:
@@ -166,8 +147,7 @@ export NOISEDETECT_SNR_DB="10"
 # - Attention mechanisms
 # - Residual connections
 ```
-
-## 🔍 Data Pipeline
+## Data Pipeline
 
 ### Input Data Structure
 ```
